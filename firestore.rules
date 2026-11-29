@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@saadportfolio.com';
+    }
+    match /portfolio/{doc} { allow read: if true; allow write: if isAdmin(); }
+    match /images/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /{other=**}      { allow read, write: if false; }
+  }
+}
